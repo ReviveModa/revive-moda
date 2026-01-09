@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReVive Moda - Tienda de Ropa Vintage</title>
+<meta name="description" content="Tienda online de moda vintage y sostenible. Ropa de segunda mano en excelente estado.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f5f0;
+    background-image: url("https://img.freepik.com/vector-gratis/collage-elementos-moda-dibujados-mano_23-2149320825.jpg");
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    background-attachment: fixed;
+    color: #333;
+    min-height: 100vh;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 250, 240, 0.85);
+    z-index: -1;
+}
+
+/* HEADER FIXED */
+header {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    border-bottom: 2px solid #d4b896;
+}
+
+.header-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    color: #5d4037;
+    font-weight: bold;
+}
+
+/* BOTÓN CARRITO CORREGIDO */
+#btnCarrito {
+    position: relative;
+    background: linear-gradient(135deg, #6d4c41, #8d6e63);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+#btnCarrito:hover {
+    background: linear-gradient(135deg, #5d4037, #795548);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.contador-carrito {
+    background: #e53935;
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* CONTENIDO PRINCIPAL - Añadir padding-top para compensar header fixed */
+main {
+    padding-top: 80px;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,250,245,0.92));
+    border-radius: 20px;
+    margin: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* PRODUCTOS */
+.productos {
+    padding: 40px 20px;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.producto {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+}
+
+.producto img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.producto-info {
+    padding: 20px;
+}
+
+.producto-precio {
+    font-size: 24px;
+    color: #2e7d32;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.btn-agregar {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #6d4c41, #8d6e63);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-agregar:hover {
+    background: linear-gradient(135deg, #5d4037, #795548);
+}
+
+/* MODAL CARRITO - FIXED */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-contenido {
+    background: white;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    color: #5d4037;
+}
+
+.cerrar-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* ITEMS DEL CARRITO */
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.item-info h4 {
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.item-precio {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.btn-eliminar {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.total-carrito {
+    text-align: right;
+    padding: 20px 0;
+    border-top: 2px solid #eee;
+    margin-top: 20px;
+}
+
+.total-precio {
+    font-size: 28px;
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.botones-carrito {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-comprar, .btn-vaciar {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-comprar {
+    background: #4caf50;
+    color: white;
+}
+
+.btn-vaciar {
+    background: #f44336;
+    color: white;
+}
+
+/* MODAL COMPRA */
+.modal-compra .formulario-cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.metodo-contacto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.metodo-btn {
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    text-align: center;
+}
+
+.metodo-btn.activo {
+    border-color: #6d4c41;
+    background: #f5f0e8;
+}
+
+/* FOOTER */
+footer {
+    background: #f5f0e8;
+    padding: 40px 20px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .header-contenido {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .grid-productos {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-contenido {
+        max-width: 95%;
+    }
+    
+    .botones-carrito {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+    <!-- HEADER FIXED -->
+    <header>
+        <div class="header-contenido">
+            <div class="logo">
+                <span>♻️</span>
+                <h1>ReVive Moda</h1>
+            </div>
+            <!-- BOTÓN CARRITO CORREGIDO -->
+            <button id="btnCarrito">
+                🛒 Carrito
+                <span class="contador-carrito" id="contadorCarrito">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <section class="hero">
+            <h1>Ropa Vintage con Historia</h1>
+            <p>Descubre prendas únicas seleccionadas cuidadosamente</p>
+        </section>
+
+        <section class="productos">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #5d4037;">Nuestros Productos</h2>
+            <div class="grid-productos">
+                <div class="producto">
+                    <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Camisa vintage">
+                    <div class="producto-info">
+                        <h3>Camisa Vintage Floral</h3>
+                        <p>Talla M · Años 80</p>
+                        <div class="producto-precio">$15</div>
+                        <button class="btn-agregar" onclick="agregarAlCarrito('Camisa Vintage Floral', 15)">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jeans retro">
+                    <div class="producto-info">
+                        <h3>Jeans Retro 90s</h3>
+                        <p>Talla 32 · Lavado vintage</p>
+                        <div class="producto-precio">$20</div>
+                        <button class="btn-agregar" onclick="agregarAlCarrito('Jeans Retro 90s', 20)">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chaqueta">
+                    <div class="producto-info">
+                        <h3>Chaqueta de Cuero</h3>
+                        <p>Talla L · Cuero genuino</p>
+                        <div class="producto-precio">$30</div>
+                        <button class="btn-agregar" onclick="agregarAlCarrito('Chaqueta de Cuero Vintage', 30)">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+	<!-- FOOTER -->
+<footer>
+    <p>© 2024 ReVive Moda · Moda Sostenible</p>
+    <div class="contacto-footer">
+        <p>📱 WhatsApp: <a href="https://wa.me/34647339891" target="_blank">+34 647 33 98 91</a></p>
+        <p>📧 Email: <a href="mailto:reviveemodaa@gmail.com">reviveemodaa@gmail.com</a></p>
+        <p>📷 Instagram: <a href="https://instagram.com/reviveemodaa" target="_blank">@reviveemodaa</a></p>
+    </div>
+</footer>
+
+    <!-- MODAL CARRITO -->
+    <div class="modal" id="modalCarrito">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h3>🛒 Tu Carrito</h3>
+                <button class="cerrar-modal" onclick="cerrarModalCarrito()">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="listaCarrito">
+                    <!-- Los productos se cargarán aquí -->
+                </div>
+                
+                <div class="total-carrito">
+                    <h4>Total:</h4>
+                    <div class="total-precio">$<span id="totalCarrito">0</span></div>
+                </div>
+                
+                <div class="botones-carrito">
+                    <button class="btn-comprar" onclick="iniciarProcesoCompra()">Finalizar Compra</button>
+                    <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COMPRA -->
+    <div class="modal modal-compra" id="modalCompra">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h3>🎉 Completar Compra</h3>
+                <button class="cerrar-modal" onclick="cerrarModalCompra()">×</button>
+            </div>
+            <div class="modal-body">
+                <form class="formulario-cliente" onsubmit="enviarPedidoPorWhatsapp(event)">
+                    <div class="input-group">
+                        <label>Nombre completo *</label>
+                        <input type="text" id="nombreCliente" required placeholder="Tu nombre">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Teléfono *</label>
+                        <input type="tel" id="telefonoCliente" required placeholder="Tu número">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Dirección de envío *</label>
+                        <input type="text" id="direccionCliente" required placeholder="Tu dirección">
+                    </div>
+                    
+                    <h4>Método de contacto:</h4>
+                    <div class="metodo-contacto">
+                        <button type="button" class="metodo-btn activo" data-metodo="whatsapp">WhatsApp</button>
+                        <button type="button" class="metodo-btn" data-metodo="instagram">Instagram</button>
+                    </div>
+                    
+                    <div class="botones-carrito">
+                        <button type="submit" class="btn-comprar">Enviar Pedido</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<script>
+// ============================================
+// CARRITO DE COMPRAS - SISTEMA COMPLETO
+// ============================================
+
+// Cargar carrito desde localStorage al inicio
+let carrito = JSON.parse(localStorage.getItem('carritoReVive')) || [];
+let metodoContacto = 'whatsapp';
+
+// Actualizar contador al cargar
+actualizarContadorCarrito();
+
+// ============ EVENT LISTENERS ============
+document.addEventListener('DOMContentLoaded', function() {
+    // Botón del carrito - CORREGIDO
+    document.getElementById('btnCarrito').addEventListener('click', function(e) {
+        e.preventDefault(); // Esto evita cualquier acción por defecto
+        e.stopPropagation(); // Esto evita que el evento se propague
+        abrirModalCarrito();
+    });
+    
+    // Botones de método de contacto
+    document.querySelectorAll('.metodo-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.metodo-btn').forEach(b => b.classList.remove('activo'));
+            this.classList.add('activo');
+            metodoContacto = this.getAttribute('data-metodo');
+        });
+    });
+});
+
+// ============ FUNCIONES DEL CARRITO ============
+
+function agregarAlCarrito(nombre, precio) {
+    // Verificar si el producto ya está en el carrito
+    const productoExistente = carrito.find(item => item.nombre === nombre);
+    
+    if (productoExistente) {
+        productoExistente.cantidad = (productoExistente.cantidad || 1) + 1;
+    } else {
+        carrito.push({
+            nombre: nombre,
+            precio: precio,
+            cantidad: 1,
+            id: Date.now() // ID único
+        });
+    }
+    
+    // Guardar en localStorage
+    guardarCarrito();
+    
+    // Actualizar interfaz
+    actualizarContadorCarrito();
+    
+    // Mostrar confirmación
+    mostrarConfirmacionProducto(nombre);
+}
+
+function mostrarConfirmacionProducto(nombre) {
+    // Crear notificación temporal
+    const notificacion = document.createElement('div');
+    notificacion.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: #4caf50;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 3000;
+        animation: slideIn 0.3s ease;
+    `;
+    
+    notificacion.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 20px;">✓</span>
+            <span>${nombre} agregado al carrito</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notificacion);
+    
+    setTimeout(() => {
+        notificacion.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notificacion.remove(), 300);
+    }, 2000);
+}
+
+function eliminarDelCarrito(id) {
+    carrito = carrito.filter(item => item.id !== id);
+    guardarCarrito();
+    actualizarContadorCarrito();
+    actualizarModalCarrito();
+}
+
+function vaciarCarrito() {
+    if (carrito.length === 0) {
+        alert('El carrito ya está vacío');
+        return;
+    }
+    
+    if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+        carrito = [];
+        guardarCarrito();
+        actualizarContadorCarrito();
+        actualizarModalCarrito();
+    }
+}
+
+function guardarCarrito() {
+    localStorage.setItem('carritoReVive', JSON.stringify(carrito));
+}
+
+function actualizarContadorCarrito() {
+    const totalItems = carrito.reduce((total, item) => total + (item.cantidad || 1), 0);
+    document.getElementById('contadorCarrito').textContent = totalItems;
+}
+
+// ============ MODALES ============
+
+function abrirModalCarrito() {
+    actualizarModalCarrito();
+    document.getElementById('modalCarrito').style.display = 'flex';
+}
+
+function cerrarModalCarrito() {
+    document.getElementById('modalCarrito').style.display = 'none';
+}
+
+function actualizarModalCarrito() {
+    const lista = document.getElementById('listaCarrito');
+    const totalElement = document.getElementById('totalCarrito');
+    
+    if (carrito.length === 0) {
+        lista.innerHTML = `
+            <div style="text-align: center; padding: 40px 20px; color: #666;">
+                <p style="font-size: 18px; margin-bottom: 10px;">😔 Tu carrito está vacío</p>
+                <p>Agrega algunos productos para empezar</p>
+            </div>
+        `;
+        totalElement.textContent = '0';
+        return;
+    }
+    
+    // Calcular total
+    let total = 0;
+    let html = '';
+    
+    carrito.forEach(item => {
+        const subtotal = item.precio * (item.cantidad || 1);
+        total += subtotal;
+        
+        html += `
+            <div class="item-carrito">
+                <div class="item-info">
+                    <h4>${item.nombre}</h4>
+                    <div>Cantidad: ${item.cantidad || 1}</div>
+                    <div class="item-precio">$${item.precio} c/u</div>
+                </div>
+                <div>
+                    <div style="font-weight: bold; margin-bottom: 10px;">$${subtotal}</div>
+                    <button class="btn-eliminar" onclick="eliminarDelCarrito(${item.id})">
+                        Eliminar
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    
+    lista.innerHTML = html;
+    totalElement.textContent = total.toFixed(2);
+}
+
+// ============ PROCESO DE COMPRA ============
+
+function iniciarProcesoCompra() {
+    if (carrito.length === 0) {
+        alert('Tu carrito está vacío. Agrega productos antes de comprar.');
+        return;
+    }
+    
+    cerrarModalCarrito();
+    document.getElementById('modalCompra').style.display = 'flex';
+}
+
+function cerrarModalCompra() {
+    document.getElementById('modalCompra').style.display = 'none';
+}
+
+function enviarPedidoPorWhatsapp(event) {
+    event.preventDefault();
+    
+    const nombre = document.getElementById('nombreCliente').value;
+    const telefono = document.getElementById('telefonoCliente').value;
+    const direccion = document.getElementById('direccionCliente').value;
+    
+    if (!nombre || !telefono || !direccion) {
+        alert('Por favor completa todos los campos obligatorios');
+        return;
+    }
+    
+    // Crear mensaje del pedido
+    let mensaje = `🎉 NUEVO PEDIDO - ReVive Moda 🎉\n\n`;
+    mensaje += `👤 Cliente: ${nombre}\n`;
+    mensaje += `📞 Teléfono: ${telefono}\n`;
+    mensaje += `📍 Dirección: ${direccion}\n\n`;
+    mensaje += `🛍️ PRODUCTOS:\n`;
+    
+    let total = 0;
+    carrito.forEach((item, index) => {
+        const subtotal = item.precio * (item.cantidad || 1);
+        total += subtotal;
+        mensaje += `${index + 1}. ${item.nombre}\n`;
+        mensaje += `   Cantidad: ${item.cantidad || 1}\n`;
+        mensaje += `   Precio: $${item.precio} c/u\n`;
+        mensaje += `   Subtotal: $${subtotal}\n\n`;
+    });
+    
+    mensaje += `💰 TOTAL: $${total.toFixed(2)}\n\n`;
+    mensaje += `📦 Método de envío: A convenir\n`;
+    mensaje += `💳 Método de pago: A convenir\n\n`;
+    mensaje += `⏰ Fecha: ${new Date().toLocaleDateString()}`;
+    
+    // Codificar mensaje para URL
+    const mensajeCodificado = encodeURIComponent(mensaje);
+    
+    // Tu número de WhatsApp (cambia esto por tu número real)
+    const tuNumeroWhatsapp = "34123456789"; // REEMPLAZA CON TU NÚMERO
+    
+    // URL para WhatsApp
+    const urlWhatsApp = `https://wa.me/${tuNumeroWhatsapp}?text=${mensajeCodificado}`;
+    
+    // URL para Instagram (tu usuario)
+    const usuarioInstagram = "reviveemodaa"; // REEMPLAZA CON TU USUARIO
+    const urlInstagram = `https://instagram.com/${usuarioInstagram}`;
+    
+    // Abrir enlace según método seleccionado
+    if (metodoContacto === 'whatsapp') {
+        window.open(urlWhatsApp, '_blank');
+    } else {
+        // Para Instagram, mostrar mensaje para copiar
+        const ventanaInstagram = window.open('', '_blank');
+        ventanaInstagram.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head><title>Contactar por Instagram</title></head>
+            <body style="font-family: Arial, sans-serif; padding: 20px;">
+                <h2>📱 Contactar por Instagram</h2>
+                <p>Copia este mensaje y pégalo en tu mensaje directo a <strong>@${usuarioInstagram}</strong>:</p>
+                <textarea style="width: 100%; height: 300px; padding: 10px; margin: 20px 0; font-family: monospace;">${mensaje}</textarea>
+                <p><a href="${urlInstagram}" target="_blank" style="background: #833AB4; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Abrir Instagram</a></p>
+            </body>
+            </html>
+        `);
+    }
+    
+    // Limpiar carrito después de enviar
+    carrito = [];
+    guardarCarrito();
+    actualizarContadorCarrito();
+    
+    // Cerrar modales
+    cerrarModalCompra();
+    
+    // Mostrar mensaje de éxito
+    alert('✅ Pedido enviado correctamente\n\nAhora contacta por ' + 
+          (metodoContacto === 'whatsapp' ? 'WhatsApp' : 'Instagram') + 
+          ' para coordinar pago y envío.');
+    
+    // Limpiar formulario
+    document.getElementById('nombreCliente').value = '';
+    document.getElementById('telefonoCliente').value = '';
+    document.getElementById('direccionCliente').value = '';
+}
+
+// ============ ESTILOS PARA ANIMACIONES ============
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Cerrar modales al hacer clic fuera
+window.addEventListener('click', function(event) {
+    const modalCarrito = document.getElementById('modalCarrito');
+    const modalCompra = document.getElementById('modalCompra');
+    
+    if (event.target === modalCarrito) {
+        cerrarModalCarrito();
+    }
+    
+    if (event.target === modalCompra) {
+        cerrarModalCompra();
+    }
+});
+
+// Tecla Escape para cerrar modales
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        cerrarModalCarrito();
+        cerrarModalCompra();
+    }
+});
+</script>
+</body>
+</html>
